@@ -30,7 +30,28 @@ about which is which.
 | **Frontend** (React/web) | Re-render storms, effect-cleanup leaks, main-thread blocking / INP, layout thrash, non-virtualized lists, bundle bloat |
 | **Backend** (Node/Go/Python/JVM) | N+1 & unindexed queries, pool exhaustion, unbounded concurrency/fan-out, event-loop blocking, unbounded input, cross-request leaks, GC pressure, retry storms, DoS amplifiers |
 
-## Install (Claude Code)
+## Install
+
+### Any agent — one command (auto-detect)
+
+```bash
+npx github:NarekManukyan/perf-audit init
+```
+
+Detects the AI coding agent in the current directory and installs the adapted toolkit:
+
+| Host | What it installs |
+|------|------------------|
+| **Claude Code** | Full plugin → `.claude/{agents,commands,skills}/` (the `/perf-audit` panel) |
+| **Cursor** | `.cursor/rules/perf-audit.mdc` guided ruleset + `.perf-audit/{references,profilers}/` |
+| **Windsurf** | `.windsurf/rules/perf-audit.md` + `.perf-audit/{references,profilers}/` |
+| **Generic** (AGENTS.md / Copilot) | An `AGENTS.md` section + `.perf-audit/{references,profilers}/` |
+
+Force specific targets with `--host claude,cursor,windsurf,generic` (or `all`); preview with
+`--dry-run`. On non-Claude hosts the multi-agent panel collapses to one ruleset the agent
+follows sequentially, plus the profiler scripts (which run anywhere).
+
+### Claude Code — native marketplace (shared / versioned)
 
 ```bash
 claude plugin marketplace add NarekManukyan/perf-audit
@@ -60,8 +81,8 @@ the energy profiler; it does not pretend to rank watts from source.
 The knowledge (taxonomies, method) and the profiler scripts are portable, but the multi-agent
 **panel** — parallel subagent orchestration — is a Claude Code capability. On single-agent
 hosts the same content ships as one skill/ruleset the agent follows sequentially, plus the
-scripts (which run anywhere). A universal `npx … init` installer that auto-detects the host and
-installs the adapted content is on the roadmap.
+scripts (which run anywhere). The `npx github:NarekManukyan/perf-audit init` installer above
+does this adaptation automatically per host.
 
 ## Layout
 
