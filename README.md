@@ -86,6 +86,30 @@ hosts the same content ships as one skill/ruleset the agent follows sequentially
 scripts (which run anywhere). The `npx github:NarekManukyan/perf-audit init` installer above
 does this adaptation automatically per host.
 
+## Versioning
+
+Semantic versioning; the same version lives in `package.json`, the plugin manifest, and the
+marketplace manifest (kept in sync by `node scripts/bump.js <version>`). Every change is recorded
+in [CHANGELOG.md](CHANGELOG.md), and each release is a git tag + GitHub release.
+
+**Check which version you have** — the installer stamps it:
+```bash
+cat .perf-audit/VERSION      # any host
+claude plugin list           # Claude Code marketplace installs
+```
+It's also in the header of the installed ruleset / AGENTS.md block.
+
+**Pin a version** (reproducible installs):
+```bash
+npx github:NarekManukyan/perf-audit#v0.2.0 init      # exact tag
+claude plugin marketplace add NarekManukyan/perf-audit   # then install; update to move forward
+```
+
+**Reporting a bug / "is my bug fixed?"** — this tool does **not** phone home (a code auditor
+shouldn't). Instead, include your `.perf-audit/VERSION` in the issue; we compare it to the
+CHANGELOG entry that carried the fix and tell you whether to upgrade. The bug-report template
+asks for exactly this.
+
 ## Layout
 
 ```

@@ -71,8 +71,21 @@ function installPortableAssets(cwd) {
   }
 }
 
+// Stamp the installed version so a bug report can name the exact build (no phone-home).
+function stampVersion(cwd, keys) {
+  let when = '';
+  try { when = new Date().toISOString(); } catch { /* ignore */ }
+  const stamp =
+    `perf-audit ${VERSION}\n` +
+    `repo: https://github.com/NarekManukyan/perf-audit\n` +
+    `hosts: ${keys.join(', ')}\n` +
+    (when ? `installed: ${when}\n` : '');
+  writeFile(path.join(cwd, '.perf-audit', 'VERSION'), stamp);
+}
+
 function rulesetBody() {
-  return `# perf-audit — performance & reliability audit (panel of one)
+  return `<!-- perf-audit v${VERSION} — github.com/NarekManukyan/perf-audit (version stamped in .perf-audit/VERSION) -->
+# perf-audit — performance & reliability audit (panel of one)
 
 You are running the perf-audit method: statically find the defects that make apps janky,
 throttle CPU, leak memory, get OOM-killed, or fall over under load — then hand the
@@ -146,7 +159,7 @@ function blockStrategy(relpath, label) {
     installPortableAssets(cwd);
     const target = path.join(cwd, relpath);
     const block =
-      `<!-- ${MARKER}:start -->\n` +
+      `<!-- ${MARKER}:start v${VERSION} -->\n` +
       `## perf-audit (performance & reliability audits)\n\n` +
       `When asked to audit performance / find leaks / explain jank, slowness, heat, OOM, or harden\n` +
       `an endpoint against load, follow \`.perf-audit/references/severity.md\` and the matching stack\n` +
@@ -160,7 +173,7 @@ function blockStrategy(relpath, label) {
 
     if (existing.includes(`${MARKER}:start`)) {
       if (!state.force) { log(`  ${label}  -> ${relpath} already has a perf-audit block (use --force to rewrite); assets refreshed`); return; }
-      const re = new RegExp(`<!-- ${MARKER}:start -->[\\s\\S]*?<!-- ${MARKER}:end -->\\n?`);
+      const re = new RegExp(`<!-- ${MARKER}:start[^>]*-->[\\s\\S]*?<!-- ${MARKER}:end -->\\n?`);
       writeFile(target, existing.replace(re, block));
     } else {
       const sep = existing ? (existing.endsWith('\n\n') ? '' : existing.endsWith('\n') ? '\n' : '\n\n') : '';
@@ -278,7 +291,8 @@ function main() {
   log(`perf-audit v${VERSION} — installing into: ${cwd}`);
   log(`${autodetected ? 'Detected' : 'Selected'} host(s): ${keys.join(', ')}${state.dryRun ? '  [dry-run]' : ''}\n`);
   for (const k of keys) hostByKey(k).install(cwd);
-  log(`\n${state.dryRun ? 'Would write' : 'Wrote'} ${state.wrote.length} file(s).`);
+  stampVersion(cwd, keys);
+  log(`\n${state.dryRun ? 'Would write' : 'Wrote'} ${state.wrote.length} file(s).  (perf-audit v${VERSION}, stamped in .perf-audit/VERSION)`);
   if (!keys.includes('claude')) log('Restart / reindex your editor so it picks up the new rules.');
   log('Docs: https://github.com/NarekManukyan/perf-audit');
 }

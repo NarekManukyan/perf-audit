@@ -1,6 +1,6 @@
 {
   "name": "perf-audit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Installer for the perf-audit engineering panel — auto-detects your AI coding agent (Claude Code, Cursor, Windsurf, or generic AGENTS.md/Copilot) and installs a BE/FE/mobile performance & reliability audit toolkit with live-profiling arms.",
   "bin": {
     "perf-audit": "bin/cli.js"
