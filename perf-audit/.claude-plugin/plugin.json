@@ -1,0 +1,21 @@
+{
+  "name": "perf-audit",
+  "description": "A team of specialist engineer agents (architecture, lead, security, performance-core, and per-platform mobile/frontend/backend) that statically audits a codebase for the defects that make apps janky, throttle CPU, leak memory, get OOM-killed, or fall over under concurrent load. Run /perf-audit.",
+  "version": "0.1.0",
+  "author": { "name": "Narek Manukyan" },
+  "keywords": [
+    "performance",
+    "reliability",
+    "audit",
+    "memory-leak",
+    "cpu",
+    "oom",
+    "jank",
+    "n+1",
+    "dos",
+    "flutter",
+    "react",
+    "backend",
+    "profiling"
+  ]
+}

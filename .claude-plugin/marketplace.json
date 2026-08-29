@@ -1,0 +1,16 @@
+{
+  "name": "perf-tools",
+  "owner": { "name": "Narek Manukyan" },
+  "metadata": {
+    "description": "Performance and reliability audit tooling for backend, frontend, and mobile codebases.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "perf-audit",
+      "source": "./perf-audit",
+      "description": "Multi-agent engineering panel that statically audits BE / FE / mobile code for memory leaks, CPU overuse, jank, OOM kills, N+1 queries, and DoS-class resource exhaustion — then, optionally, confirms suspects live on a device.",
+      "version": "0.1.0"
+    }
+  ]
+}
