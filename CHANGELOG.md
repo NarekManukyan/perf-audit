@@ -10,6 +10,10 @@ below to tell whether the fix is already in their build.
 
 ## [Unreleased]
 
+### Added
+- README: version/changelog/license badges and an "Updating an installed copy" section
+  (marketplace `claude plugin update` flow + npx re-run flow).
+
 ## [0.2.0] — 2026-08-29
 
 ### Added

@@ -1,5 +1,9 @@
 # perf-audit
 
+[![Version](https://img.shields.io/github/v/release/NarekManukyan/perf-audit?label=version&sort=semver)](https://github.com/NarekManukyan/perf-audit/releases)
+[![Changelog](https://img.shields.io/badge/changelog-md-blue)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 A Claude Code plugin: a **team of specialist engineer agents** that statically audits a
 codebase for the defects that make apps janky, throttle CPU, leak memory, get OOM-killed, or
 fall over under load — across **backend, frontend, and mobile** — then hands the runtime-only
@@ -85,6 +89,27 @@ The knowledge (taxonomies, method) and the profiler scripts are portable, but th
 hosts the same content ships as one skill/ruleset the agent follows sequentially, plus the
 scripts (which run anywhere). The `npx github:NarekManukyan/perf-audit init` installer above
 does this adaptation automatically per host.
+
+## Updating an installed copy
+
+**Claude Code (marketplace install)** — refresh the marketplace from the repo, then update the
+plugin (a restart applies it):
+```bash
+claude plugin marketplace update perf-tools   # pull the latest manifest from GitHub
+claude plugin update perf-audit               # update the plugin (restart Claude Code to apply)
+claude plugin list                            # confirm the new version
+```
+
+**Any host (npx install — Cursor, Windsurf, Codex, generic, or a local Claude copy)** — just
+re-run the installer; it refreshes the files, restamps `.perf-audit/VERSION`, and updates the
+managed block in place:
+```bash
+npx github:NarekManukyan/perf-audit init          # latest from main
+npx github:NarekManukyan/perf-audit#v0.2.0 init    # or pin an exact release
+```
+If a host caches the npx download, pin the tag (`#vX.Y.Z`) to force the exact version. Add
+`--force` if an existing `AGENTS.md`/instruction block should be rewritten rather than kept.
+Then reindex/restart your editor so it picks up the refreshed rules.
 
 ## Versioning
 
