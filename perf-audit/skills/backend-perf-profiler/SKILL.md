@@ -75,12 +75,21 @@ pass/fail **thresholds** (`http_req_failed rate<0.01`, `http_req_duration p(99)<
 that breaches them is a visible failure — tune the thresholds per service. Install k6 if absent:
 `brew install k6` (recommended) or `npm i -g autocannon` for the lighter fallback.
 
-> **This script is a capacity *probe* — one endpoint, stepped VUs, "where does it tip".** For
-> authoring realistic k6 **suites** (multi-step user journeys, ramping/spike/soak profiles,
-> tests generated from an OpenAPI spec or the codebase, thresholds as CI gates, Grafana Cloud /
-> k6-operator output), use the companion **[grafana-k6-skills](https://github.com/kimdoubleb/grafana-k6-skills)**
-> plugin (MIT) — it's purpose-built for that and composes with this profiler: author the load
-> model there, run the capacity probe here.
+> **This script is a capacity *probe* — one endpoint, stepped VUs, "where does it tip".** When
+> you need to author a realistic k6 **suite** to confirm a finding (multi-step journey, ramping/
+> spike/soak profile), the companion **[grafana-k6-skills](https://github.com/kimdoubleb/grafana-k6-skills)**
+> plugin (MIT) composes with this profiler — author the load model there, run the probe here.
+> You only need a **small subset** of it for this job, not all eight skills:
+> - `generating-api-load-tests` — author the HTTP test for the flagged endpoint. *(essential)*
+> - `designing-test-scenarios` — pick the executor: ramping-vus for the stepped probe, a long
+>   `constant-vus` soak to confirm a memory leak under load. *(essential)*
+> - `generating-tests-from-openapi` — if the service ships an OpenAPI/Swagger spec (e.g. NestJS
+>   `@nestjs/swagger`), autogenerate tests for the exact routes. *(optional, big time-saver)*
+>
+> Skip the rest for a perf-audit confirm: `analyzing-test-results` (this profiler already reads
+> the trend), `generating-browser-tests` (that's the frontend arm), `generating-tests-from-code`
+> (redundant with the OpenAPI path), `testing-resilience` (chaos, out of scope). Reach for
+> `operating-k6-in-ci-cd` only when you wire the probe into CI as a gate.
 
 Run it **stepped** — e.g. concurrency 10 → 50 → 100 → 250 → 500 — and after each step:
 1. Record the loadtest line (throughput, p99, error rate).
