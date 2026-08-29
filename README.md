@@ -95,10 +95,12 @@ does this adaptation automatically per host.
 **Claude Code (marketplace install)** — refresh the marketplace from the repo, then update the
 plugin (a restart applies it):
 ```bash
-claude plugin marketplace update perf-tools   # pull the latest manifest from GitHub
-claude plugin update perf-audit               # update the plugin (restart Claude Code to apply)
-claude plugin list                            # confirm the new version
+claude plugin marketplace update perf-tools        # pull the latest manifest from GitHub
+claude plugin update perf-audit@perf-tools         # update the plugin (use the full id, then restart)
+claude plugin list                                 # confirm the new version
 ```
+> Use the marketplace-qualified id `perf-audit@perf-tools` — the bare name `perf-audit` reports
+> "Plugin not found" for `update`.
 
 **Any host (npx install — Cursor, Windsurf, Codex, generic, or a local Claude copy)** — just
 re-run the installer; it refreshes the files, restamps `.perf-audit/VERSION`, and updates the
