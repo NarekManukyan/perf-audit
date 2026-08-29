@@ -69,8 +69,18 @@ load" signal.
 ## Step 3 — apply load, stepped, and watch the trend
 
 Use `scripts/loadtest.sh <url> <concurrency> <duration> [method] [body-file] [auth-header]`. It
-picks whichever of `autocannon` / `k6` / `hey` / `bombardier` / `ab` is installed and prints a
-compact metrics line: throughput (req/s), p50/p90/p99 latency, non-2xx rate.
+prefers **k6** (then `autocannon` / `hey` / `ab`) and prints a compact metrics line: throughput
+(req/s), p50/p90/p99 latency, error rate. With k6 it generates a `constant-vus` script with
+pass/fail **thresholds** (`http_req_failed rate<0.01`, `http_req_duration p(99)<1000`) so a step
+that breaches them is a visible failure — tune the thresholds per service. Install k6 if absent:
+`brew install k6` (recommended) or `npm i -g autocannon` for the lighter fallback.
+
+> **This script is a capacity *probe* — one endpoint, stepped VUs, "where does it tip".** For
+> authoring realistic k6 **suites** (multi-step user journeys, ramping/spike/soak profiles,
+> tests generated from an OpenAPI spec or the codebase, thresholds as CI gates, Grafana Cloud /
+> k6-operator output), use the companion **[grafana-k6-skills](https://github.com/kimdoubleb/grafana-k6-skills)**
+> plugin (MIT) — it's purpose-built for that and composes with this profiler: author the load
+> model there, run the capacity probe here.
 
 Run it **stepped** — e.g. concurrency 10 → 50 → 100 → 250 → 500 — and after each step:
 1. Record the loadtest line (throughput, p99, error rate).

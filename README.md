@@ -19,7 +19,9 @@ about which is which.
   exhaustion, DoS).
 - **3 live-profiling arms** (opt-in skills, run standalone or as the confirm step):
   - `mobile-perf-monitor` — on-device memory/crash + **energy/thermal** profiling (iOS & Android).
-  - `backend-perf-profiler` — stepped load + CPU flamegraph + RSS/pool-wait trend.
+  - `backend-perf-profiler` — stepped load (**k6**-preferred, pass/fail thresholds) + CPU
+    flamegraph + RSS/pool-wait trend. Pairs with [grafana-k6-skills](https://github.com/kimdoubleb/grafana-k6-skills)
+    for authoring realistic k6 suites.
   - `frontend-perf-profiler` — prod-build browser trace + heap-diff leak check.
 
 ## What it looks for
